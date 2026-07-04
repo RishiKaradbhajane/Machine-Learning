@@ -1,0 +1,20 @@
+{
+    "c1": {
+        "city": "Amravati",
+        "Population": 700000
+    },
+    "c2": {
+        "city": "Nagpur",
+        "Population": 3500000
+    },
+    "c3": {
+        "city": "Pune",
+        "Population": 6500000
+    }
+}
+{
+    "c4": {
+        "city": "Mumbai",
+        "Population": "10000000"
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "name":"Ritesh",
+    "dept":"CSE",
+    "SALARY":90000,
+    "address":{
+        "city":"Mujaffarpur",
+        "state":"Bihar",
+        "country":"India"
+    },
+    "subjects":["Python","Java","Javascript"]
+}{
+    "dept": "IT",
+    "name": "Rajat",
+    "salary": 85000
+}{
+    "dept": "IT",
+    "name": "Rajat",
+    "salary": 85000
+}{
+    "dept": "IT",
+    "name": "Rajat",
+    "salary": 85000
+}
