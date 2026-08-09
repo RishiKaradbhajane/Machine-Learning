@@ -12,7 +12,6 @@ import random
 import os
 import argparse
 
-
 if torch.backends.mps.is_available():
     device = "mps"
 elif torch.cuda.is_available():
