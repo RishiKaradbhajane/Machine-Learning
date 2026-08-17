@@ -49,6 +49,7 @@ class Agent:
 
         self.LOG_FILE   = os.path.join(RUNS_DIR, f"{self.param_set}.log")
         self.MODEL_FILE = os.path.join(RUNS_DIR, f"{self.param_set}.pt")
+        self.HISTORY_FILE = os.path.join(RUNS_DIR, f"{self.param_set}_history.csv")
 
     def optimize(self, mini_batch, policy_dqn, target_dqn):
         # get batch of experiences
@@ -96,6 +97,10 @@ class Agent:
             self.optimizer = optim.Adam(policy_dqn.parameters(), lr = self.alpha)
             best_reward = float("-inf")
 
+            # Initialize history file with headers
+            with open(self.HISTORY_FILE, "w") as f:
+                f.write("episode,reward,epsilon\n")
+
         else:
             # best policy load
             policy_dqn.load_state_dict(torch.load(self.MODEL_FILE))
@@ -134,6 +139,10 @@ class Agent:
             print(f"episode={episode+1} with total reward={episode_reward} & epsilon={epsilon}")
 
             if is_training:
+                # Log metrics to CSV
+                with open(self.HISTORY_FILE, "a") as f:
+                    f.write(f"{episode+1},{episode_reward},{epsilon}\n")
+
                 # Epsilon decay
                 epsilon = max(epsilon * self.epsilon_decay, self.epsilon_min)
 

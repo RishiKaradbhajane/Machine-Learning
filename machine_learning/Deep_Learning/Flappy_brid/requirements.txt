@@ -1,0 +1,7 @@
+gymnasium
+flappy-bird-gymnasium
+torch
+pyyaml
+pandas
+matplotlib
+pygame
